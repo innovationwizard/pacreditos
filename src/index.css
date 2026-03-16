@@ -1,0 +1,200 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=DM+Mono:wght@300;400;500&display=swap');
+
+:root {
+  --navy:    #08111F;
+  --navy2:   #0E1E35;
+  --navy3:   #132844;
+  --navy4:   #1A3558;
+  --gold:    #C9A84C;
+  --gold2:   #E8C97A;
+  --gold3:   #F5E4B0;
+  --silver:  #8A9BB0;
+  --white:   #EDF2F9;
+  --white2:  #C8D6E5;
+  --green:   #3AB893;
+  --green-bg: rgba(58,184,147,0.12);
+  --red:     #E05C5C;
+  --red-bg:  rgba(224,92,92,0.12);
+  --blue:    #4A9FD4;
+  --blue-bg: rgba(74,159,212,0.12);
+  --amber:   #D4A84A;
+  --amber-bg: rgba(212,168,74,0.12);
+  --border:  rgba(201,168,76,0.15);
+  --border2: rgba(138,155,176,0.12);
+  --shadow:  0 4px 24px rgba(0,0,0,0.3);
+  --shadow-sm: 0 2px 8px rgba(0,0,0,0.2);
+  --r:       8px;
+  --r-lg:    12px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { font-size: 14px; }
+
+body {
+  font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--navy);
+  color: var(--white);
+  min-height: 100vh;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+#root { min-height: 100vh; }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--navy2); }
+::-webkit-scrollbar-thumb { background: var(--navy4); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--gold); }
+
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--white);
+}
+
+h1 { font-size: 1.75rem; font-weight: 700; }
+h2 { font-size: 1.35rem; }
+h3 { font-size: 1.1rem; }
+
+.text-gold { color: var(--gold); }
+.text-silver { color: var(--silver); }
+.text-green { color: var(--green); }
+.text-red { color: var(--red); }
+.text-blue { color: var(--blue); }
+.text-amber { color: var(--amber); }
+
+/* Cards */
+.card {
+  background: var(--navy2);
+  border: 1px solid var(--border2);
+  border-radius: var(--r-lg);
+  padding: 20px;
+  transition: border-color 0.2s;
+}
+.card:hover { border-color: var(--border); }
+
+.card-gold {
+  background: linear-gradient(135deg, var(--navy2) 0%, rgba(201,168,76,0.06) 100%);
+  border-color: var(--border);
+}
+
+/* KPI Cards */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+.kpi-card {
+  background: var(--navy2);
+  border: 1px solid var(--border2);
+  border-radius: var(--r-lg);
+  padding: 18px 20px;
+}
+.kpi-card .kpi-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--silver);
+  margin-bottom: 6px;
+}
+.kpi-card .kpi-value {
+  font-size: 1.6rem;
+  font-weight: 700;
+  font-family: 'DM Mono', monospace;
+  letter-spacing: -0.02em;
+}
+.kpi-card .kpi-sub {
+  font-size: 0.78rem;
+  color: var(--silver);
+  margin-top: 4px;
+}
+
+/* Badges */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.badge-vendido { background: var(--green-bg); color: var(--green); }
+.badge-reservado { background: var(--amber-bg); color: var(--amber); }
+.badge-disponible { background: var(--blue-bg); color: var(--blue); }
+
+/* Tables */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+.data-table thead th {
+  text-align: left;
+  padding: 10px 12px;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--silver);
+  border-bottom: 1px solid var(--border2);
+  font-weight: 500;
+  white-space: nowrap;
+}
+.data-table tbody td {
+  padding: 10px 12px;
+  border-bottom: 1px solid rgba(138,155,176,0.06);
+  vertical-align: middle;
+}
+.data-table tbody tr:hover {
+  background: rgba(201,168,76,0.04);
+}
+.data-table .num {
+  font-family: 'DM Mono', monospace;
+  text-align: right;
+}
+
+/* Progress bar */
+.progress-bar {
+  height: 6px;
+  background: var(--navy);
+  border-radius: 3px;
+  overflow: hidden;
+  display: flex;
+}
+.progress-bar .segment {
+  height: 100%;
+  transition: width 0.4s ease;
+}
+
+/* Grid layouts */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+
+@media (max-width: 1024px) {
+  .grid-2, .grid-3 { grid-template-columns: 1fr; }
+  .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 640px) {
+  .kpi-grid { grid-template-columns: 1fr; }
+}
+
+/* Section spacing */
+.section { margin-bottom: 24px; }
+.section-title {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--gold);
+  margin-bottom: 12px;
+  font-weight: 500;
+}
+
+/* Tooltips for recharts */
+.recharts-tooltip-wrapper { z-index: 100; }

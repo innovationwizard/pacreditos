@@ -1,0 +1,55 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Environment
+.env
+.env.*
+.env.local
+.env.production
+.env.development
+
+# OS
+.DS_Store
+.DS_Store?
+._*
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+*.sublime-project
+*.sublime-workspace
+
+# Source data (contains PII: client names, DPI numbers, financial data)
+ssot/
+*.xlsx
+*.xls
+
+# Intermediate extraction output (contains PII)
+scripts/data.json
+
+# Reference/archive files — not needed for build or deploy
+docs/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+*.log
+
+# Vite
+*.local
+.vite/
+
+# Vercel
+.vercel/
